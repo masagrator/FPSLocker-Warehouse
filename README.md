@@ -61,7 +61,7 @@ PATCH AVAILABILITY<br>
 ---
 
 <details>
-<summary>List of 30 FPS locked games (1286 titles)</summary>
+<summary>List of 30 FPS locked games (1287 titles)</summary>
 <h6>
 
 | NAME | TITLE ID | BUILD ID (PATCH AVAILABLE, VERSION ID, VERSION) | ISSUES |
@@ -880,6 +880,7 @@ PATCH AVAILABILITY<br>
 | ポーショノミクス シルヴィアの魔法薬店 | `010044D01FD56000` | `39467922663ACFBC` (◯, v4, 1.0.4) |  |
 | - 포셔노믹스 -신비한 마법물약 상점-<br>- 魔藥經濟學：神秘的魔法藥水商店 | `010031C01FDCA000` | `39467922663ACFBC` (◯, v4, 1.0.4) |  |
 | PowerWash Simulator | `0100926016012000` | `561B0F485E699E4E` ([✅](SaltySD/plugins/FPSLocker/patches/0100926016012000/561B0F485E699E4E.yaml), v19, 1.11.0) | ~~[🔐](#🔐)~~ |
+| Professor Layton and the New World of Steam | `01007E301AA90000` | `CFEB7D84B13A6AB5` ([✅](SaltySD/plugins/FPSLocker/patches/01007E301AA90000/CFEB7D84B13A6AB5.yaml), v1, 1.0.1) | ~~[🔐](#🔐)[🔧](#🔧)~~ |
 | Project Nightmares Case 36: Henrietta Kedward | `0100736019D8E000` | `72AE4B77322A5B1B` ([✅](SaltySD/plugins/FPSLocker/patches/0100736019D8E000/72AE4B77322A5B1B.yaml), v3, 1.0.3) | ~~[📏](#📏)~~ |
 | PROJECT ZERO: MAIDEN OF BLACK WATER | `0100BEB015604000` | `B38D51E0391187EC` ([✅](SaltySD/plugins/FPSLocker/patches/0100BEB015604000/B38D51E0391187EC.yaml), v4, 1.0.4) | ~~[🔐](#🔐)[⏱️](#⏱️)[🖥️](#🖥️)~~ |
 | 零 ～月蝕的假面～ | `010091B01A438000` | `A735894277FF90F3` ([✅](SaltySD/plugins/FPSLocker/patches/010091B01A438000/A735894277FF90F3.yaml), v3, 1.0.3) | ~~[🔐](#🔐)[⏱️](#⏱️)[🖥️](#🖥️)~~ |
