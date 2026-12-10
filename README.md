@@ -706,7 +706,7 @@ PATCH AVAILABILITY<br>
 | Metro: Last Light Redux | `0100F0400E850000` | `85C362CC9790F0ED` ([✅](SaltySD/plugins/FPSLocker/patches/0100F0400E850000/85C362CC9790F0ED.yaml), v0, 1.0.0) | ~~[📏](#📏)~~ |
 | Miitopia | `01003DA010E8A000` | `3378B75A3DD2ADA9` (❌, v3, 1.0.3) | [⏱️](#⏱️)[🖥️](#🖥️) |
 | Minecraft Dungeons | `01006C100EC08000` | `13F573E3017996E4` (◯, v27, 1.17.0.0) |  |
-| Minecraft Dungeons 2 | `0100A7C01B792000` | `9E9D887D59F7F7DB` ([✅](SaltySD/plugins/FPSLocker/patches/0100A7C01B792000/9E9D887D59F7F7DB.yaml), v1, 1.1.1.0) <br> `C6B32F4D3D4243FF` ([✅](SaltySD/plugins/FPSLocker/patches/0100A7C01B792000/C6B32F4D3D4243FF.yaml), v2, 1.1.3.0) | ~~[📏](#📏)[🔧](#🔧)~~ |
+| Minecraft Dungeons 2 | `0100A7C01B792000` | `9E9D887D59F7F7DB` ([✅](SaltySD/plugins/FPSLocker/patches/0100A7C01B792000/9E9D887D59F7F7DB.yaml), v1, 1.1.1.0) <br> `C6B32F4D3D4243FF` ([✅](SaltySD/plugins/FPSLocker/patches/0100A7C01B792000/C6B32F4D3D4243FF.yaml), v2, 1.1.3.0) <br> `0BD4E23495671AF0` ([✅](SaltySD/plugins/FPSLocker/patches/0100A7C01B792000/0BD4E23495671AF0.yaml), v4, 1.2.2.0) | ~~[📏](#📏)[🔧](#🔧)~~ |
 | MIO: Memories In Orbit | `01000A001E978000` | `43C1E124C31956F8` (◯, v3, 1.2.0.0) |  |
 | Moadra | `01004B60238B6000` | `F72DFF014D37DF0A` ([✅](SaltySD/plugins/FPSLocker/patches/01004B60238B6000/F72DFF014D37DF0A.yaml), v0, 1.0.0) | ~~[📏](#📏)[🔧](#🔧)~~ |
 | MOBILE SUIT GUNDAM SEED BATTLE DESTINY REMASTERED | `010093C01F256000` | `CABB3B5447C2F79F` ([✅](SaltySD/plugins/FPSLocker/patches/010093C01F256000/CABB3B5447C2F79F.yaml), v1, 1.0.1) | ~~[📏](#📏)[🔧](#🔧)~~ |
