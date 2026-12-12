@@ -1205,7 +1205,7 @@ PATCH AVAILABILITY<br>
 | Thirsty Suitors | `0100982019374000` | `9DD9149968A0B8D3` (❌, v0, NS27619.127559) | [📏](#📏) |
 | Tiebreak+ | `010008301AA96000` | `612E3D607D2A13BB` ([✅](SaltySD/plugins/FPSLocker/patches/010008301AA96000/612E3D607D2A13BB.yaml), v4, 1.4.0) <br> `FEDCF99FA055B68A` ([✅](SaltySD/plugins/FPSLocker/patches/010008301AA96000/FEDCF99FA055B68A.yaml), v5, 1.5.0) <br> `D82376229677036B` ([✅](SaltySD/plugins/FPSLocker/patches/010008301AA96000/D82376229677036B.yaml), v6, 1.6.0) | ~~[⚔️](#⚔️)[📏](#📏)~~ |
 | TinTin Reporter - Cigars of the Pharaoh | `0100E9001A94C000` | `ACBD89C999804FD2` ([✅](SaltySD/plugins/FPSLocker/patches/0100E9001A94C000/ACBD89C999804FD2.yaml), v5, 1.4.1) | ~~[📏](#📏)[🔧](#🔧)~~ |
-| Tiny Bookshop | `0100F7A023F14000` | `0FD058796B39B08D` (◯, v8, 1.0.8) |  |
+| Tiny Bookshop | `0100F7A023F14000` | `671A74C77F99198A` (◯, v10, 1.1.12) |  |
 | Tiny Terry's Turbo Trip | `01002B202075A000` | `05620E57969164C7` (◯, v8, 1.7) |  |
 | Tiny Troopers: Global Ops | `0100347013E4C000` | `63F1A8874A936747` (◯, v2, 1.0.0.2) |  |
 | Tinykin | `0100A73016576000` | `4E2AA28721AFF2C1` ([✅](SaltySD/plugins/FPSLocker/patches/0100A73016576000/4E2AA28721AFF2C1.yaml), v4, 1.1.1) | ~~[📏](#📏)~~ |
