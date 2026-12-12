@@ -1,0 +1,12 @@
+# EA SPORTS FC 26 1.7F.E6ac
+# BID: 1C93F6946C012317
+
+unsafeCheck: true
+
+ALL_FPS:
+  # Internal FPS Lock
+  -
+    type: evaluate_write
+    address: [MAIN, 0xC5CC448, 8]
+    value_type: double
+    value: FPS_TARGET
