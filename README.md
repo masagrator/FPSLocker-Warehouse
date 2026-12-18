@@ -443,7 +443,7 @@ PATCH AVAILABILITY<br>
 | FINAL FANTASY CRYSTAL CHRONICLES `US` | `0100CE4010AAC000` | `E1D8B399B787AE41` (❌, v3, 1.0.3) | [⏱️](#⏱️)[🖥️](#🖥️) |
 | FINAL FANTASY CRYSTAL CHRONICLES | `0100BE0010AAE000` | `4C3D7BA90267A44F` (❌, v3, 1.0.3) | [⏱️](#⏱️)[🖥️](#🖥️) |
 | FINAL FANTASY RESONANCE | `0100606026F12000` | `84E182F72EE1DA4F` ([✅](SaltySD/plugins/FPSLocker/patches/0100606026F12000/84E182F72EE1DA4F.yaml), v1, 1.0.1) | ~~[🔐](#🔐)[📏](#📏)[🔧](#🔧)~~ |
-| FINAL FANTASY RESONANCE `Asia` | `0100B8A026F14000` | `B7F965B9D7227DB8` ([✅](SaltySD/plugins/FPSLocker/patches/0100B8A026F14000/B7F965B9D7227DB8.yaml), v1, 1.0.1) | ~~[🔐](#🔐)[📏](#📏)[🔧](#🔧)~~ |
+| FINAL FANTASY RESONANCE `Asia` | `0100B8A026F14000` | `B7F965B9D7227DB8` ([✅](SaltySD/plugins/FPSLocker/patches/0100B8A026F14000/B7F965B9D7227DB8.yaml), v1, 1.0.1) <br> `8187C58DBDA72E36` ([✅](SaltySD/plugins/FPSLocker/patches/0100B8A026F14000/8187C58DBDA72E36.yaml), v2, 1.0.2) | ~~[🔐](#🔐)[📏](#📏)[🔧](#🔧)~~ |
 | FINAL FANTASY VIII Remastered | `01008B900DC0A000` | `7F59549F6E792936` (❌, v3, 1.0.1_5) | [🔐](#🔐)[⏱️](#⏱️)[🖥️](#🖥️)[🔢](#🔢) |
 | FINAL FANTASY X/X-2 HD Remaster | `0100BC300CB48000` | `1CE9F39DDB8A1A93` (❌, v0, 1.0.0) | [⏱️](#⏱️)[🖥️](#🖥️) |
 | FINAL FANTASY X/X-2 HD Remaster `Asia` | `0100FE500D0CA000` | `C581C65CD5743ADF` (❌, v0, 1.0.0) | [⏱️](#⏱️)[🖥️](#🖥️) |
