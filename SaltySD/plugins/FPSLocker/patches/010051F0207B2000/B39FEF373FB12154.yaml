@@ -1,0 +1,115 @@
+# Tomodachi Life: Living the Dream 1.0.4 | 010051F0207B2000 | B39FEF373FB12154
+# EXPERIMENTAL. No executable or hardware validation. Back up your save.
+# Source: https://github.com/masagrator/FPSLocker-Warehouse/blob/14f9c89937e93ef604a171e5963c0d704b93c21f/OTHER_WAYS.md#L68-L88
+# Original double buffering only. Do not combine with cheats. Return to 30 before disabling.
+# Only the endpoints are documented. Intermediate timings are hypotheses.
+# The variable is internal to SaltyNX. No game instructions are patched.
+DECLARATIONS:
+  - type: variable
+    name: eligible_rate
+    value_type: uint32
+    default_value: 0
+    evaluate: "FPS_TARGET"
+
+ALL_FPS:
+  # Reject targets outside 30-60 and unexpected current field ranges.
+  # SaltyNX refreshes eligible_rate before these comparisons on every pass.
+  - type: compare
+    compare_address: [VARIABLE, eligible_rate]
+    compare_type: "<"
+    compare_value_type: uint32
+    compare_value: 30
+    address: [VARIABLE, eligible_rate]
+    value_type: uint32
+    value: 0
+  - type: compare
+    compare_address: [VARIABLE, eligible_rate]
+    compare_type: ">"
+    compare_value_type: uint32
+    compare_value: 60
+    address: [VARIABLE, eligible_rate]
+    value_type: uint32
+    value: 0
+  - type: compare
+    compare_address: [MAIN, 0x0390A8A0, 0x00]
+    compare_address_unsafe: true
+    compare_type: "<"
+    compare_value_type: uint32
+    compare_value: 1
+    address: [VARIABLE, eligible_rate]
+    value_type: uint32
+    value: 0
+  - type: compare
+    compare_address: [MAIN, 0x0390A8A0, 0x00]
+    compare_address_unsafe: true
+    compare_type: ">"
+    compare_value_type: uint32
+    compare_value: 2
+    address: [VARIABLE, eligible_rate]
+    value_type: uint32
+    value: 0
+  - type: compare
+    compare_address: [MAIN, 0x0390A8A0, 0x20]
+    compare_address_unsafe: true
+    compare_type: "<"
+    compare_value_type: uint32
+    compare_value: 30
+    address: [VARIABLE, eligible_rate]
+    value_type: uint32
+    value: 0
+  - type: compare
+    compare_address: [MAIN, 0x0390A8A0, 0x20]
+    compare_address_unsafe: true
+    compare_type: ">"
+    compare_value_type: uint32
+    compare_value: 60
+    address: [VARIABLE, eligible_rate]
+    value_type: uint32
+    value: 0
+  - type: compare
+    compare_address: [MAIN, 0x0390A8A0, 0x44]
+    compare_address_unsafe: true
+    compare_type: "<"
+    compare_value_type: uint32
+    compare_value: 1
+    address: [VARIABLE, eligible_rate]
+    value_type: uint32
+    value: 0
+  - type: compare
+    compare_address: [MAIN, 0x0390A8A0, 0x44]
+    compare_address_unsafe: true
+    compare_type: ">"
+    compare_value_type: uint32
+    compare_value: 2
+    address: [VARIABLE, eligible_rate]
+    value_type: uint32
+    value: 0
+  # Write the same triples as the published cheat at 30 and 60.
+  # The cheat's two pointer increments are cumulative (0x20 + 0x24 = 0x44).
+  - type: evaluate_compare
+    compare_address: [VARIABLE, eligible_rate]
+    compare_type: ">"
+    compare_value_type: uint32
+    compare_value: 0
+    address: [MAIN, 0x0390A8A0, 0x00]
+    address_unsafe: true
+    value_type: uint32
+    value: "VSYNC_TARGET"
+  - type: evaluate_compare
+    compare_address: [VARIABLE, eligible_rate]
+    compare_type: ">"
+    compare_value_type: uint32
+    compare_value: 0
+    address: [MAIN, 0x0390A8A0, 0x20]
+    address_unsafe: true
+    value_type: uint32
+    value: "FPS_TARGET"
+  - type: evaluate_compare
+    compare_address: [VARIABLE, eligible_rate]
+    compare_type: ">"
+    compare_value_type: uint32
+    compare_value: 0
+    address: [MAIN, 0x0390A8A0, 0x44]
+    address_unsafe: true
+    value_type: uint32
+    value: "VSYNC_TARGET"
