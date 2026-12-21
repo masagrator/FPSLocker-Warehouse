@@ -187,7 +187,7 @@ PATCH AVAILABILITY<br>
 | Beholder 2 | `01000DF00EBBA000` | `5D3FE9C0FAA44B4C` ([✅](SaltySD/plugins/FPSLocker/patches/01000DF00EBBA000/5D3FE9C0FAA44B4C.yaml), v3, 1.0.3) | ~~[📷](#📷)~~ |
 | Beholder 3 | `0100BEE01948E000` | `A3416631954C56C8` ([✅](SaltySD/plugins/FPSLocker/patches/0100BEE01948E000/A3416631954C56C8.yaml), v1, 1.0.1) | ~~[📏](#📏)~~ |
 | Bendy: Lone Wolf | `010071B022A36000` | `FF552274F2523D7A` (◯, v5, 2.1.0) |  |
-| Bendy and the Dark Revival | `0100207021C3C000` | `E917F319E4233FCD` ([✅](SaltySD/plugins/FPSLocker/patches/0100207021C3C000/E917F319E4233FCD.yaml), v2, 1.6.4s) | ~~[📏](#📏)[📷](#📷)~~ |
+| Bendy and the Dark Revival | `0100207021C3C000` | `E917F319E4233FCD` ([✅](SaltySD/plugins/FPSLocker/patches/0100207021C3C000/E917F319E4233FCD.yaml), v2, 1.6.4s) <br> `710030B72F168651` ([✅](SaltySD/plugins/FPSLocker/patches/0100207021C3C000/710030B72F168651.yaml), v4, 2.1.1) | ~~[📏](#📏)[📷](#📷)~~ |
 | Bendy and the Ink Machine | `0100D4C00C6C0000` | `8852A1C8D61310B9` (◯, v4, 2.1.0a) |  |
 | Bendy and the Ink Machine `US/JP` | `010074500BBC4000` | `4FF3BB3E51E4B4B7` (◯, v5, 2.1.0a) |  |
 | BEYBLADE X EVOBATTLE | `01009F002286E000` | `4047E0CB2AEDA36A` (◯, v13, 1.1.3) |  |
