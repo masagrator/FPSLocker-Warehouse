@@ -1,0 +1,17 @@
+# Bendy and the Dark Revival 2.1.1
+# BID: 710030B72F168651
+
+ALL_FPS:
+  # PSH.DynamicResolution.DynamicResolutionController_TypeInfo
+  -
+    type: evaluate_write
+    address: [MAIN, 0x39918C0, 0xB8, 0]
+    address_unsafe: true
+    value_type: double
+    value: [FPS_TARGET, FRAMETIME_TARGET]
+  # UnityEngine.Time::fixedDeltaTime
+  -
+    type: evaluate_write
+    address: [MAIN, 0x3D65200, 0x48]
+    value_type: float
+    value: "1 / FPS_TARGET"
