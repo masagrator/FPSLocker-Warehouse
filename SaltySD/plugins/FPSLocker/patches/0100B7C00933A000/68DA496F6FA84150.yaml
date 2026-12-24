@@ -1,0 +1,304 @@
+# Pikmin 4 2.0.1
+# BID: 68DA496F6FA84150
+
+DECLARATIONS:
+  - {type: variable, name: target, value_type: uint32, default_value: 0, evaluate: FPS_TARGET} # 0 = no target
+  # Set by "frame". The defaults are the values at 30 FPS
+  - {type: variable, name: scale, value_type: float, default_value: 1} # length of this frame, 1 = 1/30 s
+  - {type: variable, name: step, value_type: float, default_value: 0.033333335} # the same in seconds
+  - {type: variable, name: step_down, value_type: float, default_value: -0.033333335}
+  - {type: variable, name: per_second, value_type: float, default_value: 30}
+  - {type: variable, name: blend, value_type: float, default_value: 0.1} # 0.1 * scale
+  - {type: variable, name: tick, value_type: uint32, default_value: 1} # 1 thirty times per second, else 0
+  - {type: variable, name: tick_sum, value_type: float, default_value: 0}
+  - {type: variable, name: average, value_type: float, default_value: 1} # scale, averaged
+  - {type: variable, name: fps, value_type: uint32, default_value: 30} # real FPS, averaged
+
+  - type: code
+    name: frame
+    instructions: [
+      # With a target: bUseFixedFrameRate = false
+      [adrp, x8, $target], [ldr, w9, [x8, $target]], [cbz, w9, :call],
+      [ldrb, w9, [x0, 0x7A4]], [tbz, w9, 6, :call],
+      [sub, w9, w9, 0x40], [strb, w9, [x0, 0x7A4]],
+
+      :call,
+      [bl, 0x5B663B0], # original call: limits the FPS and measures the frame
+      [adrp, x8, $target], [ldr, w9, [x8, $target]], [cbz, w9, :end],
+
+      # scale = frame time * 30, from 0.125 to 1
+      [fmov, s1, 1.0], [fmov, s2, 0.125], [fmov, s3, 30.0],
+      [adrp, x9, 0x8E25000], [ldr, d0, [x9, 0xF78]], [fcvt, s0, d0], [fmul, s0, s0, s3],
+      [fminnm, s0, s0, s1], [fcmp, s0, s2], [fcsel, s0, s0, s2, gt],
+      [str, s0, [x8, $scale]],
+
+      # step, step_down, per_second, blend
+      [fdiv, s4, s0, s3], [str, s4, [x8, $step]],
+      [fneg, s4, s4], [str, s4, [x8, $step_down]],
+      [fdiv, s4, s3, s0], [str, s4, [x8, $per_second]],
+      [fmov, s4, 10.0], [fdiv, s4, s0, s4], [str, s4, [x8, $blend]],
+
+      # tick
+      [ldr, s4, [x8, $tick_sum]], [fadd, s4, s4, s0],
+      [mov, w9, 0], [fcmp, s4, s1], [b.lt, :store],
+      [mov, w9, 1], [fsub, s4, s4, s1],
+      :store,
+      [str, w9, [x8, $tick]], [str, s4, [x8, $tick_sum]],
+
+      # average, fps (rounded)
+      [ldr, s4, [x8, $average]], [fsub, s0, s0, s4], [fmadd, s4, s0, s2, s4],
+      [str, s4, [x8, $average]],
+      [fdiv, s4, s3, s4], [fmov, s1, 0.5], [fadd, s4, s4, s1], [fcvtzu, w9, s4],
+      [str, w9, [x8, $fps]],
+
+      :end,
+      [b, 0x9EA93C]
+    ]
+
+  # Replacements for fixed numbers
+  - {type: code, name: step_s0, instructions: [[adrp, x17, $step], [ldr, s0, [x17, $step]], [ret]]}
+  - {type: code, name: step_s1, instructions: [[adrp, x17, $step], [ldr, s1, [x17, $step]], [ret]]}
+  - {type: code, name: step_s2, instructions: [[adrp, x17, $step], [ldr, s2, [x17, $step]], [ret]]}
+  - {type: code, name: per_second_s1, instructions: [[adrp, x17, $per_second], [ldr, s1, [x17, $per_second]], [ret]]}
+  - {type: code, name: per_second_s3, instructions: [[adrp, x17, $per_second], [ldr, s3, [x17, $per_second]], [ret]]}
+  - {type: code, name: per_second_s8, instructions: [[adrp, x12, $per_second], [ldr, s8, [x12, $per_second]], [ret]]}
+  - {type: code, name: fps_s1, instructions: [[adrp, x17, $fps], [ldr, s1, [x17, $fps]], [scvtf, s1, s1], [ret]]}
+  - {type: code, name: half_step_down,
+     instructions: [[adrp, x17, $step_down], [ldr, s0, [x17, $step_down]], [fmov, s7, 0.5], [fmul, s0, s0, s7], [ret]]}
+
+  # Frame counters: count with "tick" instead of 1
+  - {type: code, name: add_w8, instructions: [[adrp, x17, $tick], [ldr, w17, [x17, $tick]], [add, w8, w8, w17], [ret]]}
+  - {type: code, name: add_w9, instructions: [[adrp, x17, $tick], [ldr, w17, [x17, $tick]], [add, w9, w9, w17], [ret]]}
+  - {type: code, name: add_w8_w9, instructions: [[adrp, x17, $tick], [ldr, w17, [x17, $tick]], [add, w8, w9, w17], [ret]]}
+  - {type: code, name: add_16E0E44,
+     instructions: [[adrp, x17, $tick], [ldr, w17, [x17, $tick]], [mov, w16, 1], [cmp, w8, 0], [csel, w17, w16, w17, eq], [add, w8, w8, w17], [ret]]} # always counts the first frame
+  - {type: code, name: sub_w8, instructions: [[adrp, x17, $tick], [ldr, w17, [x17, $tick]], [sub, w8, w8, w17], [cmp, w8, 0], [ret]]}
+  - {type: code, name: sub_w9, instructions: [[adrp, x17, $tick], [ldr, w17, [x17, $tick]], [sub, w9, w9, w17], [cmp, w9, 0], [ret]]}
+  - {type: code, name: sub_w9_w8, instructions: [[adrp, x17, $tick], [ldr, w17, [x17, $tick]], [sub, w9, w8, w17], [cmp, w9, 0], [ret]]}
+  - {type: code, name: sub_121526C,
+     instructions: [[adrp, x17, $tick], [ldr, w17, [x17, $tick]], [sub, w9, w8, w17], [cmp, w9, 0], [b, 0x1228670]]}
+  - {type: code, name: sub_1B81AE0, instructions: [[adrp, x17, $tick], [ldr, w17, [x17, $tick]], [cmp, w8, 1], [sub, w8, w8, w17], [ret]]}
+  - {type: code, name: sub_1699EE8,
+     instructions: [[adrp, x17, $tick], [ldr, w17, [x17, $tick]], [cmp, w17, 0], [b.eq, :skip], [sub, w8, w8, w17], [cmp, w8, 0], [ret], :skip, [b, 0x16B9D2C]]}
+
+  # Frames spent in a state, converted to 30 FPS
+  - {type: code, name: to_30,
+     instructions: [[mov, w16, 30], [mul, w8, w8, w16], [adrp, x16, $fps], [ldr, w16, [x16, $fps]], [sdiv, w8, w8, w16], [ret]]}
+  - {type: code, name: frames_x0, instructions: [[ldr, w8, [x0, 0xC8]], [b, _to_30()]]}
+  - {type: code, name: frames_x8, instructions: [[ldr, w8, [x8, 0xC8]], [b, _to_30()]]}
+  - {type: code, name: frames_x10, instructions: [[ldr, w8, [x10, 0xC8]], [b, _to_30()]]}
+  - {type: code, name: frames_x19, instructions: [[ldr, w8, [x19, 0xC8]], [b, _to_30()]]}
+  - {type: code, name: frames_x20, instructions: [[ldr, w8, [x20, 0xC8]], [b, _to_30()]]}
+  - {type: code, name: frames_w9,
+     instructions: [[ldr, w9, [x19, 0xC8]], [mov, w16, 30], [mul, w9, w9, w16], [adrp, x16, $fps], [ldr, w16, [x16, $fps]], [sdiv, w9, w9, w16], [ret]]}
+  - {type: code, name: frames_E7BAF8, instructions: [[mov, x15, x30], [bl, _frames_x0()], [mov, x30, x15], [b, 0xE7E96C]]}
+
+  # Movement per frame: multiplied by "scale"
+  - {type: code, name: ride_fall,
+     instructions: [[ldr, s3, [x11, 0x478]], [adrp, x11, $scale], [ldr, s4, [x11, $scale]], [fmul, s3, s3, s4], [b, 0x16D5158]]}
+  - {type: code, name: hover,
+     instructions: [[ldr, s4, [x21, 0xB0]], [adrp, x17, $scale], [ldr, s7, [x17, $scale]], [fmul, s4, s4, s7], [fmul, s1, s1, s7], [ret]]}
+  - {type: code, name: fly_limit, instructions: [[fmov, s1, 20.0], [fmul, s1, s1, s9], [ret]]}
+  - {type: code, name: map_move,
+     instructions: [[adrp, x8, $scale], [ldr, s2, [x8, $scale]], [ldp, s0, s1, [x1]], [fmul, s0, s0, s2], [fmul, s1, s1, s2], [stp, s0, s1, [x1]], [b, 0x2A0A1D0]]}
+  - {type: code, name: map_zoom,
+     instructions: [[ldr, s1, [x0, 0x6E4]], [adrp, x17, $scale], [ldr, s16, [x17, $scale]], [fmul, s1, s1, s16], [ret]]}
+  - {type: code, name: map_turn_time, instructions: [[adrp, x17, $scale], [ldr, s16, [x17, $scale]], [fadd, s0, s0, s16], [ret]]}
+  - {type: code, name: map_turn_speed,
+     instructions: [[adrp, x17, $scale], [ldr, s16, [x17, $scale]], [fadd, s1, s1, s0], [fmul, s1, s1, s16], [ret]]}
+  - {type: code, name: results,
+     instructions: [[ldrb, w8, [x0, 0x4E4]], [adrp, x17, $tick], [ldr, w17, [x17, $tick]], [mul, w1, w1, w17], [ret]]}
+  - {type: code, name: viewer_turn,
+     instructions: [[ldr, s11, [x8, 0x480]], [adrp, x17, $scale], [ldr, s10, [x17, $scale]], [fmul, s11, s11, s10], [ret]]}
+  - {type: code, name: viewer_zoom,
+     instructions: [[ldr, s1, [x8, 0x518]], [adrp, x17, $scale], [ldr, s16, [x17, $scale]], [fmul, s1, s1, s16], [ret]]}
+
+  # Photo camera
+  - {type: code, name: photo_move,
+     # v2.0.1 keeps the horizontal delta at sp+0x30 and the vertical delta in s12.
+     instructions: [[ldp, q16, q1, [sp, 0x20]], [adrp, x17, $scale], [ldr, s7, [x17, $scale]], [fmul, s12, s12, s7],
+                    [ldr, s17, [sp, 0x34]], [fmul, s1, s1, s7], [fmul, s17, s17, s7], [stp, s1, s17, [sp, 0x30]],
+                    [ldr, q1, [sp, 0x30]], [ret]]}
+  - {type: code, name: photo_turn_x,
+     instructions: [[ldr, s0, [x20, 0x60]], [adrp, x17, $scale], [ldr, s16, [x17, $scale]], [fmul, s0, s0, s16], [ret]]}
+  - {type: code, name: photo_turn_y,
+     instructions: [[ldr, s3, [x20, 0x64]], [adrp, x17, $scale], [ldr, s16, [x17, $scale]], [fmul, s3, s3, s16], [ret]]}
+  - {type: code, name: photo_look,
+     instructions: [[ldr, s1, [x20, 0x50]], [adrp, x17, $scale], [ldr, s16, [x17, $scale]], [fmul, s1, s1, s16], [ret]]}
+  - {type: code, name: photo_zoom,
+     instructions: [[ldr, s2, [x20, 0x24]], [adrp, x17, $scale], [ldr, s16, [x17, $scale]], [fmul, s2, s2, s16], [ret]]}
+  - {type: code, name: photo_half_s2,
+     instructions: [[fmov, s2, 0.5], [adrp, x17, $scale], [ldr, s16, [x17, $scale]], [fmul, s2, s2, s16], [ret]]}
+  - {type: code, name: photo_half_s3,
+     instructions: [[fmov, s3, 0.5], [adrp, x17, $scale], [ldr, s16, [x17, $scale]], [fmul, s3, s3, s16], [ret]]}
+  - {type: code, name: photo_pitch,
+     instructions: [[fmul, s2, s2, s8], [adrp, x17, $scale], [ldr, s16, [x17, $scale]], [fmul, s2, s2, s16], [ret]]}
+  - {type: code, name: photo_blocked,
+     instructions: [[adrp, x17, $tick], [ldr, w17, [x17, $tick]], [add, w11, w10, w17], [ret]]}
+
+  # Survey drone
+  - {type: code, name: drone_rise,
+     instructions: [[ldr, s0, [x20, 0x54]], [adrp, x17, $scale], [ldr, s16, [x17, $scale]], [fmul, s0, s0, s16], [ret]]}
+  - {type: code, name: drone_fall,
+     instructions: [[ldr, s2, [x20, 0x13C]], [adrp, x17, $scale], [ldr, s16, [x17, $scale]], [fmul, s2, s2, s16], [ret]]}
+  - {type: code, name: drone_return,
+     instructions: [[fcsel, s0, s1, s0, eq], [adrp, x17, $scale], [ldr, s16, [x17, $scale]], [fmul, s0, s0, s16], [ret]]}
+
+MASTER_WRITE:
+  # Triple buffer: rename the CVar in the registration, so the game's config setting (double buffer) no longer applies and the default (3) is used
+  - {type: bytes, main_offset: 0x8233F94, value_type: int8, value: 0x73} # nvn.NumBufferedFrames -> svn.NumBufferedFrames
+  - {type: asm_a64, main_offset: 0x9EA938, instructions: [[b, _frame()]]}
+  - {type: asm_a64, main_offset: 0x5B663E0, instructions: [[mov, x0, xzr]]} # no custom time step
+
+  # Cutscenes: measured frame time instead of always 1/30 s
+  - {type: asm_a64, main_offset: 0x49A6F10, instructions: [[mov, w8, wzr]]}
+  - {type: asm_a64, main_offset: 0x49A6F74, instructions: [[mov, w8, wzr]]}
+  - {type: asm_a64, main_offset: 0x49A7060, instructions: [[mov, w8, wzr]]}
+  - {type: asm_a64, main_offset: 0x501D2B4, instructions: [[mov, w8, wzr]]}
+
+  # Radar map: move, zoom, turn
+  - {type: asm_a64, main_offset: 0x2A094D8, instructions: [[bl, _map_move()]]}
+  - {type: asm_a64, main_offset: 0x2A06E7C, instructions: [[bl, _map_zoom()]]}
+  - {type: asm_a64, main_offset: 0x2A09B90, instructions: [[mov, x0, x19], [bl, _map_zoom()], [fdiv, s0, s0, s1], [sub, x1, x29, 8]]}
+  - {type: asm_a64, main_offset: 0x29F8A30, instructions: [[bl, _map_turn_time()]]}
+  - {type: asm_a64, main_offset: 0x29F8B60, instructions: [[bl, _map_turn_speed()]]}
+
+  # Result screens: scrolling. Piklopedia: turn, zoom
+  - {type: asm_a64, main_offset: 0x2BC037C, instructions: [[bl, _results()]]}
+  - {type: asm_a64, main_offset: 0x29302A4, instructions: [[bl, _viewer_turn()]]}
+  - {type: asm_a64, main_offset: 0x2930450, instructions: [[bl, _viewer_zoom()]]}
+
+  # Photo camera: move, turn, look up and down, zoom
+  - {type: asm_a64, main_offset: 0x19F479C, instructions: [[bl, _photo_move()]]}
+  - {type: asm_a64, main_offset: 0x19F4C48, instructions: [[bl, _photo_turn_x()]]}
+  - {type: asm_a64, main_offset: 0x19F4C88, instructions: [[bl, _photo_turn_y()]]}
+  - {type: asm_a64, main_offset: 0x19F4EA4, instructions: [[bl, _photo_look()]]}
+  - {type: asm_a64, main_offset: 0x19F49D0, instructions: [[bl, _photo_zoom()]]}
+  - {type: asm_a64, main_offset: 0x19F4A10, instructions: [[bl, _photo_zoom()]]}
+  - {type: asm_a64, main_offset: 0x19F523C, instructions: [[bl, _photo_zoom()]]}
+
+  # Photo camera: smooth movement, glide to the start, blocked for 40 frames
+  - {type: asm_a64, main_offset: 0x19F5294, instructions: [[adrp, x9, $blend], [ldr, w9, [x9, $blend]]]}
+  - {type: asm_a64, main_offset: 0x19F52A4, instructions: [[adrp, x9, $blend]]}
+  - {type: asm_a64, main_offset: 0x19F52B8, instructions: [[ldr, s4, [x9, $blend]]]}
+  - {type: asm_a64, main_offset: 0x19F4D14, instructions: [[bl, _photo_pitch()]]}
+  - {type: asm_a64, main_offset: 0x19F3C7C, instructions: [[bl, _photo_half_s2()]]}
+  - {type: asm_a64, main_offset: 0x19F3CDC, instructions: [[bl, _photo_half_s3()]]}
+  - {type: asm_a64, main_offset: 0x19F3CF8, instructions: [0x0E040463]} # dup v3.2s, v3.s[0]
+  - {type: asm_a64, main_offset: 0x19F53DC, instructions: [[bl, _photo_blocked()]]}
+
+  # Survey drone: glide to the start (up or down), glide back at the end. Flying already uses the frame time
+  - {type: asm_a64, main_offset: 0x19E55F4, instructions: [[bl, _drone_rise()]]}
+  - {type: asm_a64, main_offset: 0x19E5958, instructions: [[bl, _drone_fall()]]}
+  - {type: asm_a64, main_offset: 0x19E5FF8, instructions: [[bl, _drone_return()]]}
+
+  # Menus and HUD: animations that count frames
+  - {type: asm_a64, main_offset: 0x21A8E14, instructions: [[bl, _add_w9()]]}
+  - {type: asm_a64, main_offset: 0x21A5A0C, instructions: [[bl, _add_w8_w9()]]}
+  - {type: asm_a64, main_offset: 0x21EB614, instructions: [[bl, _add_w8_w9()]]}
+  - {type: asm_a64, main_offset: 0x21F11E8, instructions: [[bl, _add_w8()]]}
+  - {type: asm_a64, main_offset: 0x23159B8, instructions: [[bl, _add_w8()]]}
+
+  # Pikmin: following
+  - {type: asm_a64, main_offset: 0x1377654, instructions: [[bl, _step_s1()]]}
+  - {type: asm_a64, main_offset: 0x1372FF4, instructions: [[bl, _step_s1()]]}
+  - {type: asm_a64, main_offset: 0x13730CC, instructions: [[bl, _step_s1()]]}
+  - {type: asm_a64, main_offset: 0x1377B3C, instructions: [[bl, _step_s1()]]}
+  - {type: asm_a64, main_offset: 0x136A184, instructions: [[bl, _step_s1()]]}
+  - {type: asm_a64, main_offset: 0x136A618, instructions: [[bl, _step_s1()]]}
+  - {type: asm_a64, main_offset: 0x1388CD4, instructions: [[bl, _per_second_s3()]]}
+
+  # Pikmin: noticing that they are stuck
+  - {type: asm_a64, main_offset: 0x1A5FB64, instructions: [[bl, _step_s2()]]}
+  - {type: asm_a64, main_offset: 0x1A5FB98, instructions: [[bl, _step_s1()]]}
+  - {type: asm_a64, main_offset: 0x1A612C8, instructions: [[bl, _step_s0()]]}
+  - {type: asm_a64, main_offset: 0x1A612EC, instructions: [[bl, _half_step_down()]]}
+
+  # Squad, cursor and other timers
+  - {type: asm_a64, main_offset: 0x1372F34, instructions: [[adrp, x8, $step_down], [ldr, s1, [x8, $step_down]]]}
+  - {type: asm_a64, main_offset: 0x1372F54, instructions: [[adrp, x8, $step_down], [ldr, s1, [x8, $step_down]]]}
+  - {type: asm_a64, main_offset: 0x1AD41A0, instructions: [[adrp, x8, $step_down], [ldr, s1, [x8, $step_down]]]}
+  - {type: asm_a64, main_offset: 0x1ADFBEC, instructions: [[adrp, x8, $step_down], [ldr, s1, [x8, $step_down]]]}
+  - {type: asm_a64, main_offset: 0x1EF0DD0, instructions: [[adrp, x9, $step_down], [ldr, s1, [x9, $step_down]]]}
+  - {type: asm_a64, main_offset: 0xD9EA6C, instructions: [[bl, _step_s1()]]}
+  - {type: asm_a64, main_offset: 0xD9EA88, instructions: [0x0E040423]} # dup v3.2s, v1.s[0]
+  - {type: asm_a64, main_offset: 0x1B06434, instructions: [[bl, _per_second_s1()]]} # health over time
+
+  # Jumping onto Oatchi, Oatchi's jump
+  - {type: asm_a64, main_offset: 0x16D50F8, instructions: [[adrp, x11, $per_second], [ldr, s1, [x11, $per_second]]]}
+  - {type: asm_a64, main_offset: 0x16D511C, instructions: [0x0F819000]} # fmul v0.2s, v0.2s, v1.s[0]
+  - {type: asm_a64, main_offset: 0x16D5154, instructions: [[b, _ride_fall()]]}
+  - {type: asm_a64, main_offset: 0x16A0D94, instructions: [[adrp, x8, $step], [ldr, s5, [x8, $step]]]}
+
+  # Jumping to a moving target
+  - {type: asm_a64, main_offset: 0x174D014, instructions: [[bl, _per_second_s8()]]}
+  - {type: asm_a64, main_offset: 0x174D01C, instructions: [0x0F889140]} # fmul v0.2s, v10.2s, v8.s[0]
+  - {type: asm_a64, main_offset: 0x174D034, instructions: [[nop]]}
+  - {type: asm_a64, main_offset: 0x174DBBC, instructions: [[adrp, x8, $step], [ldr, w8, [x8, $step]]]}
+  - {type: asm_a64, main_offset: 0x174A86C, instructions: [[bl, _fps_s1()]]}
+
+  # Flying and hovering
+  - {type: asm_a64, main_offset: 0x10D7E84, instructions: [[adrp, x8, $blend], [ldr, s9, [x8, $blend]]]}
+  - {type: asm_a64, main_offset: 0x10D7ECC, instructions: [[bl, _fly_limit()]]}
+  - {type: asm_a64, main_offset: 0x10D7F18, instructions: [0x0E040524]} # dup v4.2s, v9.s[0]
+  - {type: asm_a64, main_offset: 0x1A6477C, instructions: [[bl, _hover()]]}
+
+  # Characters: on the ground, late jump, landed, 3 second timer
+  - {type: asm_a64, main_offset: 0x1BA93A0, instructions: [[bl, _sub_w9_w8()]]}
+  - {type: asm_a64, main_offset: 0x1BA93B4, instructions: [[bl, _sub_w9()]]}
+  - {type: asm_a64, main_offset: 0x1BA93C4, instructions: [[bl, _sub_w9()]]}
+  - {type: asm_a64, main_offset: 0x1BA93E4, instructions: [[bl, _add_w8()]]}
+  - {type: asm_a64, main_offset: 0x1BAA860, instructions: [[bl, _sub_1B81AE0()]]}
+
+  # Pikmin AI and enemy states: countdowns in frames
+  - {type: asm_a64, main_offset: 0x1BD98FC, instructions: [[bl, _sub_w8()]]}
+  - {type: asm_a64, main_offset: 0xE6DEFC, instructions: [[bl, _sub_w8()]]}
+  - {type: asm_a64, main_offset: 0xE6DF14, instructions: [[bl, _sub_w8()]]}
+  - {type: asm_a64, main_offset: 0xF38784, instructions: [[bl, _sub_w8()]]}
+  - {type: asm_a64, main_offset: 0xF6D38C, instructions: [[bl, _sub_w8()]]}
+  - {type: asm_a64, main_offset: 0xF77510, instructions: [[bl, _sub_w8()]]}
+  - {type: asm_a64, main_offset: 0xFCDAE0, instructions: [[bl, _sub_w9()]]}
+  - {type: asm_a64, main_offset: 0xFCF248, instructions: [[bl, _sub_w8()]]}
+  - {type: asm_a64, main_offset: 0xFE04A8, instructions: [[bl, _sub_w8()]]}
+  - {type: asm_a64, main_offset: 0x102EDFC, instructions: [[bl, _sub_w8()]]}
+  - {type: asm_a64, main_offset: 0x122866C, instructions: [[b, _sub_121526C()]]}
+  - {type: asm_a64, main_offset: 0x12DE5E0, instructions: [[bl, _sub_w8()]]}
+  - {type: asm_a64, main_offset: 0x13D9DD4, instructions: [[bl, _sub_w9_w8()]]}
+  - {type: asm_a64, main_offset: 0x1661688, instructions: [[bl, _sub_w8()]]}
+  - {type: asm_a64, main_offset: 0x16A77CC, instructions: [[bl, _sub_w9_w8()]]}
+  - {type: asm_a64, main_offset: 0x16B9D08, instructions: [[bl, _sub_1699EE8()]]}
+  - {type: asm_a64, main_offset: 0x1701304, instructions: [[bl, _add_16E0E44()]]}
+
+  # Enemy and Pikmin states: waits in frames
+  - {type: asm_a64, main_offset: 0xE6CC3C, instructions: [[bl, _frames_x19()]]}
+  - {type: asm_a64, main_offset: 0xE7E968, instructions: [[b, _frames_E7BAF8()]]}
+  - {type: asm_a64, main_offset: 0xE96F94, instructions: [[bl, _frames_x0()]]}
+  - {type: asm_a64, main_offset: 0xF2E258, instructions: [[bl, _frames_x20()]]}
+  - {type: asm_a64, main_offset: 0x125E918, instructions: [[bl, _frames_x0()]]}
+  - {type: asm_a64, main_offset: 0x1270128, instructions: [[bl, _frames_x8()]]}
+  - {type: asm_a64, main_offset: 0x130B020, instructions: [[bl, _frames_x0()]]}
+  - {type: asm_a64, main_offset: 0x131EB24, instructions: [[bl, _frames_x19()]]}
+  - {type: asm_a64, main_offset: 0x1375C34, instructions: [[bl, _frames_x19()]]}
+  - {type: asm_a64, main_offset: 0x1375C10, instructions: [[bl, _frames_x19()]]}
+  - {type: asm_a64, main_offset: 0x13FCF14, instructions: [[bl, _frames_x8()], [scvtf, s0, w8]]}
+  - {type: asm_a64, main_offset: 0x14CFA00, instructions: [[bl, _frames_x8()]]}
+  - {type: asm_a64, main_offset: 0x14D0A70, instructions: [[bl, _frames_x8()]]}
+  - {type: asm_a64, main_offset: 0x1516868, instructions: [[bl, _frames_x8()]]}
+  - {type: asm_a64, main_offset: 0x152E2A8, instructions: [[bl, _frames_x8()]]}
+  - {type: asm_a64, main_offset: 0x15E8580, instructions: [[bl, _frames_x10()]]}
+  - {type: asm_a64, main_offset: 0x15F0C6C, instructions: [[bl, _frames_x8()]]}
+  - {type: asm_a64, main_offset: 0x15F1440, instructions: [[bl, _frames_x10()]]}
+  - {type: asm_a64, main_offset: 0x1633868, instructions: [[bl, _frames_x0()]]}
+  - {type: asm_a64, main_offset: 0x16C4F64, instructions: [[bl, _frames_x19()]]}
+  - {type: asm_a64, main_offset: 0x16F7C08, instructions: [[bl, _frames_x19()]]}
+  - {type: asm_a64, main_offset: 0x16FF86C, instructions: [[bl, _frames_x19()]]}
+  - {type: asm_a64, main_offset: 0x174D12C, instructions: [[bl, _frames_w9()]]}
+  - {type: asm_a64, main_offset: 0x1A6AA88, instructions: [[bl, _frames_w9()]]}
+
+ALL_FPS:
+  - {type: evaluate_write, address: [MAIN, 0xA03ED08, 0], address_unsafe: true, value_type: float, value: [FPS_LOCK_TARGET, FPS_LOCK_TARGET]} # t.MaxFPS
+  - {type: evaluate_write, address: [MAIN, 0x9EF6A60, 0], address_unsafe: true, value_type: uint32, value: [VSYNC_TARGET, VSYNC_TARGET]} # rhi.SyncInterval
+  - {type: evaluate_write, address: [MAIN, 0xA018968, 0], address_unsafe: true, value_type: float, value: [FRAMETIME_TARGET, FRAMETIME_TARGET]} # r.DynamicRes.FrameTimeBudget
+  - {type: write, address: [MAIN, 0x98E48E8, 0], address_unsafe: true, value_type: uint16, value: 0x101} # C4.UseAppDeltaTime = 1
+  - {type: write, address: [MAIN, 0x987BFEA], value_type: uint8, value: 0} # bUseFixedTimeStep = false
+  - {type: block, what: timing} # the game has its own FPS limiter
