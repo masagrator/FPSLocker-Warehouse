@@ -331,7 +331,7 @@ PATCH AVAILABILITY<br>
 | Demon Slayer -Kimetsu no Yaiba- The Hinokami Chronicles 2 | `0100AD80208A8000` | `68E3A0EA176A79F4` ([✅](SaltySD/plugins/FPSLocker/patches/0100AD80208A8000/68E3A0EA176A79F4.yaml), v15, 1.81) <br> `23F5E6C535C45844` ([✅](SaltySD/plugins/FPSLocker/patches/0100AD80208A8000/23F5E6C535C45844.yaml), v17, 2.0.1) | ~~[🔐](#🔐)[🏃](#🏃)[🔧](#🔧)~~ |
 | 귀멸의 칼날 히노카미 혈풍담2 | `01001080208AA000` | `68E3A0EA176A79F4` ([✅](SaltySD/plugins/FPSLocker/patches/01001080208AA000/68E3A0EA176A79F4.yaml), v15, 1.81) <br> `23F5E6C535C45844` ([✅](SaltySD/plugins/FPSLocker/patches/01001080208AA000/23F5E6C535C45844.yaml), v17, 2.0.1) | ~~[🔐](#🔐)[🏃](#🏃)[🔧](#🔧)~~ |
 | 鬼滅の刃 ヒノカミ血風譚2 | `010059301B7F0000` | `68E3A0EA176A79F4` ([✅](SaltySD/plugins/FPSLocker/patches/010059301B7F0000/68E3A0EA176A79F4.yaml), v15, 1.81) <br> `23F5E6C535C45844` ([✅](SaltySD/plugins/FPSLocker/patches/010059301B7F0000/23F5E6C535C45844.yaml), v17, 2.0.1) | ~~[🔐](#🔐)[🏃](#🏃)[🔧](#🔧)~~ |
-| Demon Turf | `0100FF5015492000` | `9D3270945708DE4A` (◯, v2, 1.0.1) |  |
+| Demon Turf | `0100FF5015492000` | `9D3270945708DE4A` (◯, v3, 1.1.1) |  |
 | Demon Turf: Neon Splash | `010010C017B28000` | `500BE42BCD41604F` (◯, v0, 1.0.0) |  |
 | Descenders | `0100D4600D0E4000` | `899B8B12DCD0864F` ([✅](SaltySD/plugins/FPSLocker/patches/0100D4600D0E4000/899B8B12DCD0864F.yaml), v7, 1.0.7) | ~~[📏](#📏)~~ |
 | Destiny Connect: Tick-Tock Travelers | `010069500DD86000` | `5AD84EFD9D28FDDE` ([✅](SaltySD/plugins/FPSLocker/patches/010069500DD86000/5AD84EFD9D28FDDE.yaml), v0, 1.0.0) | ~~[📏](#📏)~~ |
