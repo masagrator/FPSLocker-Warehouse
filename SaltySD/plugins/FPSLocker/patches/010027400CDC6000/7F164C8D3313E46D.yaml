@@ -1,0 +1,22 @@
+# Divinity Original Sin 2 1.0.13
+# BID: 7F164C8D3313E46D
+
+DECLARATIONS:
+  -
+    type: variable
+    name: dr_scale
+    value_type: double
+    default_value: 1000000
+    evaluate: "30000000 / FPS_TARGET"
+
+MASTER_WRITE:
+  # Change location of GPU frametime double divider
+  # REF: 08 90 D0 D2 C8 25 E8 F2 01 01 67 9E 68 BA 45 F9
+  -
+    type: asm_a64
+    main_offset: 0x183B08
+    instructions: [
+      [adrp, x8, $dr_scale],
+      [ldr, d1, [x8, $dr_scale]],
+      [nop]
+    ]
