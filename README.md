@@ -348,7 +348,7 @@ PATCH AVAILABILITY<br>
 | Disney Dreamlight Valley | `0100D39012C1A000` | `CAB95B16D99A3EF7` (◯, v69, 1.26.10) |  |
 | Disney Epic Mickey: Rebrushed | `01004D901AFDA000` | `D334BC060F1FA3AE` ([✅](SaltySD/plugins/FPSLocker/patches/01004D901AFDA000/D334BC060F1FA3AE.yaml), v5, 1.0.5) | ~~[📏](#📏)[🔧](#🔧)~~ |
 | ディズニー エピックミッキー：Rebrushed | `0100DA201EBF8000` | `10844A7A20C5597E` ([✅](SaltySD/plugins/FPSLocker/patches/0100DA201EBF8000/10844A7A20C5597E.yaml), v5, 1.0.5) | ~~[📏](#📏)[🔧](#🔧)~~ |
-| Divinity: Original Sin 2 | `010027400CDC6000` | `4979B200D53BB282` ([✅](SaltySD/plugins/FPSLocker/patches/010027400CDC6000/4979B200D53BB282.yaml), v12, 1.0.12) | ~~[📏](#📏)~~ |
+| Divinity: Original Sin 2 | `010027400CDC6000` | `4979B200D53BB282` ([✅](SaltySD/plugins/FPSLocker/patches/010027400CDC6000/4979B200D53BB282.yaml), v12, 1.0.12) <br> `7F164C8D3313E46D` ([✅](SaltySD/plugins/FPSLocker/patches/010027400CDC6000/7F164C8D3313E46D.yaml), v13, 1.0.13) | ~~[📏](#📏)~~ |
 | DOKAPON KiNGDOM CONNECT | `01006FD019A36000` | `4B8DE16DA675C702` (❌, v5, 1.1.2) | [⏱️](#⏱️)[🖥️](#🖥️) |
 | Dollmare | `0100F09024254000` | `EC30FA360F7BFF02` ([✅](SaltySD/plugins/FPSLocker/patches/0100F09024254000/EC30FA360F7BFF02.yaml), v0, 1.0.0) | ~~[📏](#📏)~~ |
 | Dolphin Spirit - Ocean Mission | `0100150018200000` | `47B7DC55D707D10A` (◯, v1, 1.00.02) |  |
