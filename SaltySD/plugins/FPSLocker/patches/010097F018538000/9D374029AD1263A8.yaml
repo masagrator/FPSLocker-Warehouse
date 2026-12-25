@@ -1,0 +1,10 @@
+# DAVE THE DIVER 1.0.6.1285
+# BID: 9D374029AD1263A8
+
+ALL_FPS:
+  # UnityEngine.Time::fixedDeltaTime 
+  -
+    type: evaluate_write
+    address: [MAIN, 0xA5699A8, 0x50]
+    value_type: uint32
+    value: "141120000 / FPS_TARGET"
