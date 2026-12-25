@@ -1,0 +1,22 @@
+# Caravan SandWitch 1.0.10
+# BID: 9AD9A165403D0474
+
+ALL_FPS:
+  # r.DynamicRes.FrameTimeBudget
+  -
+    type: evaluate_write
+    address: [MAIN, 0x7AB71C0, 0]
+    value_type: float
+    value: ["TruncDec(FRAMETIME_TARGET, 2)", "TruncDec(FRAMETIME_TARGET, 2)"]
+  # t.MaxFPS
+  -
+    type: evaluate_write
+    address: [MAIN, 0x7AF08D0, 0]
+    value_type: float
+    value: [FPS_LOCK_TARGET, FPS_LOCK_TARGET]
+  # r.VSync
+  -
+    type: evaluate_write
+    address: [MAIN, 0x6696528, 0]
+    value_type: uint32
+    value: [0, 0]
