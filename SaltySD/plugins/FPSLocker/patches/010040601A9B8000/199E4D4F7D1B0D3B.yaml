@@ -1,0 +1,10 @@
+# たまごっちのプチプチおみせっち おまちど～さま！ 1.0.11
+# BID: 199E4D4F7D1B0D3B
+
+ALL_FPS:
+  # UnityEngine.Rendering.OnDemandRendering_TypeInfo
+  -
+    type: write
+    address: [MAIN, 0x7120C28, 0xB8, 0]
+    value_type: int32
+    value: -1
