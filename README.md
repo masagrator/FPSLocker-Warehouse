@@ -541,7 +541,7 @@ PATCH AVAILABILITY<br>
 | Heaven Dust 2 | `010091E01444E000` | `33CDD03D386C0F40` (◯, v2, 1.0.2) |  |
 | HEAVEN SEEKER ――The Savior of This Cruel World | `0100EE00205BA000` | `135595BF76F46B1B` ([✅](SaltySD/plugins/FPSLocker/patches/0100EE00205BA000/135595BF76F46B1B.yaml), v5, 1.2.0.139) | ~~[🛑](#🛑)~~ |
 | Heavenly Bodies | `01004CA01B77E000` | `FE85668E14D7027C` (◯, v0, 00) |  |
-| Helix: Descent N Ascen | `01004A101F3F6000` | `D38068EB51F4E5AB` ([✅](SaltySD/plugins/FPSLocker/patches/01004A101F3F6000/D38068EB51F4E5AB.yaml), v5, 1.1.0.2) | ~~[🔐](#🔐)~~ |
+| Helix: Descent N Ascent | `01004A101F3F6000` | `D38068EB51F4E5AB` ([✅](SaltySD/plugins/FPSLocker/patches/01004A101F3F6000/D38068EB51F4E5AB.yaml), v5, 1.1.0.2) | ~~[🔐](#🔐)~~ |
 | Hellblade: Senua's Sacrifice | `010044500CF8E000` | `9B3DDF2FB9100E51` ([✅](SaltySD/plugins/FPSLocker/patches/010044500CF8E000/9B3DDF2FB9100E51.yaml), v1, 1.1.0) | ~~[🔐](#🔐)[📏](#📏)~~ |
 | Hello Kitty Island Adventure | `010027901C89C000` | `B80540AB81218A3F` (◯, v25, 3.1.8) |  |
 | Hellpoint | `010024600C794000` | `3776E7BBC7C01E43` ([✅](SaltySD/plugins/FPSLocker/patches/010024600C794000/3776E7BBC7C01E43.yaml), v3, 1.0.2.0) | ~~[📏](#📏)~~ |
