@@ -1,0 +1,16 @@
+# Helix: Descent N Ascent 1.1.0.2
+# BID: D38068EB51F4E5AB
+
+ALL_FPS:
+  # Vsync
+  -
+    type: evaluate_write
+    address: [MAIN, 0x5FC3458]
+    value_type: int32
+    value: VSYNC_TARGET
+  # FPS lock
+  -
+    type: evaluate_write
+    address: [MAIN, 0x5FC3464]
+    value_type: float
+    value: "1 / FPS_LOCK_TARGET"
